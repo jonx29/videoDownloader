@@ -5,7 +5,7 @@ cookies.txt
 # Entornos virtuales y archivos de PyCharm
 .venv/
 .idea/
-Descargas
+Descargas/
 __pycache__/
 
 # Ejecutables y videos descargados
