@@ -1,0 +1,16 @@
+# Credenciales y cookies
+cookies.txt
+*.txt
+
+# Entornos virtuales y archivos de PyCharm
+.venv/
+.idea/
+Descargas/
+__pycache__/
+
+# Ejecutables y videos descargados
+ffmpeg.exe
+*.mp4
+*.mkv
+*.webm
+*.part
