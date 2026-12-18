@@ -14,12 +14,25 @@
 
 ## Características
 
-- **Descargas simultáneas con cola inteligente:** Permite descargar hasta **3 videos (o pistas de audio en el caso de SoundCloud) de forma simultánea**. Cualquier enlace adicional queda en cola y comienza automáticamente en cuanto finaliza una descarga activa.
-- **Cola persistente:** Las descargas pendientes o fallidas se guardan automáticamente en `Descargas/queue.txt` para retomarse al volver a abrir la aplicación.
-- **Soporte multiplataforma:** Probado y funcional en **YouTube, TikTok, X (Twitter), Reddit, Instagram, Facebook, Twitch, Vimeo, Dailymotion y SoundCloud**.
-- **Configuración separada por dominio:** Aplica reglas, cabeceras y cookies de forma independiente según la plataforma para evitar conflictos entre sitios.
-- **Ejecución en segundo plano:** Usa hilos (`threading`) para mantener la interfaz fluida sin congelamientos.
-- **Soporte anti-bloqueo:** Compatible con `curl_cffi` (impersonation TLS), resolución de retos JS para YouTube y archivos de cookies (`cookies.txt` / `cookies_yt.txt`).
+- **Descargas simultáneas con cola inteligente:** Permite descargar hasta **3 videos (o pistas de audio) de forma simultánea**. Los enlaces adicionales quedan en cola y arrancan automáticamente al liberarse un espacio.
+- **Selector de calidad y formato:** Permite elegir antes de encolar entre **Mejor calidad**, **1080p**, **720p** o **Solo Audio (MP3)**.
+- **Interfaz moderna basada en tarjetas:** Muestra el título real del video, etiqueta de plataforma, barra de progreso visual, velocidad de descarga (MB/s), botón de pegado rápido y acceso directo al archivo al finalizar.
+- **Control total por descarga:** Soporta **cancelación real** de descargas activas, **reintento en un clic** ante errores y cola persistente en `Descargas/queue.txt`.
+- **Configuración separada por dominio:** Aplica reglas, cabeceras y cookies (`cookies.txt` / `cookies_yt.txt`) de forma independiente según el sitio, con indicador visual de estado en la interfaz.
+- **Soporte anti-bloqueo:** Compatible con `curl_cffi` (impersonation TLS) y resolución de retos JS (`Deno` / `Node.js`) para YouTube.
+
+---
+
+## Estructura del proyecto
+
+```text
+videoDownloader/
+├── main_descargas.py   # Punto de entrada de la aplicación
+├── ui_app.py           # Interfaz gráfica en CustomTkinter (Frontend)
+├── downloader_core.py  # Motor de descargas, cola y hilos con yt-dlp (Backend)
+├── Descargas/          # Carpeta generada automáticamente para videos y queue.txt
+└── README.md
+```
 
 ---
 
